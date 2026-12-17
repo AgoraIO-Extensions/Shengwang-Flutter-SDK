@@ -12,7 +12,7 @@ import { updateDependencies } from './update_native_deps.mjs';
 
 const exec = promisify(execFile);
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['ios/agora_rtc_engine.podspec', 'macos/agora_rtc_engine.podspec', 'android/build.gradle', 'windows/cmake/DownloadSDK.cmake'];
+const files = ['ios/shengwang_rtc_engine.podspec', 'macos/shengwang_rtc_engine.podspec', 'android/build.gradle', 'windows/cmake/DownloadSDK.cmake'];
 const digest = 'a'.repeat(64);
 // CDN configuration from release/6.6 (PR #2719), including interpolated URLs.
 const cdnPodspec = `agora_ios_sdk_version = '4.6.4.2'

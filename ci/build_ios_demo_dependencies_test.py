@@ -14,7 +14,7 @@ FAKE_COMMAND = '''#!/usr/bin/env python3
 import json, os, sys
 from pathlib import Path
 root = Path(os.environ['DEMO_TEST_ROOT'])
-plugin = os.environ.get('DEMO_TEST_PLUGIN_NAME', 'agora_rtc_engine')
+plugin = os.environ.get('DEMO_TEST_PLUGIN_NAME', 'shengwang_rtc_engine')
 args = sys.argv[1:]
 command = Path(sys.argv[0]).name
 mode_file = root / 'mode'
@@ -63,7 +63,7 @@ class DemoDependencyChecks(unittest.TestCase):
             (example / 'ios').mkdir(parents=True)
             (example / 'ios/Podfile').touch()
             (example / 'pubspec.yaml').touch()
-            plugin = overrides.get('DEMO_TEST_PLUGIN_NAME', 'agora_rtc_engine')
+            plugin = overrides.get('DEMO_TEST_PLUGIN_NAME', 'shengwang_rtc_engine')
             (root / 'pubspec.yaml').write_text(f'name: {plugin}\n')
             (root / 'bin').mkdir()
             for command in ['flutter', 'pod']:
