@@ -47,7 +47,7 @@ on:
         description: 'App ID secret(s) used for builds'
         type: choice
         required: false
-        default: 'MY_APP_ID'
+        default: 'APP_ID'
         options:
           - 'MY_APP_ID'
           - 'APP_ID'
@@ -97,12 +97,12 @@ on:
         description: 'App ID secret(s) used for builds, separated by comma'
         type: string
         required: false
-        default: 'MY_APP_ID'
+        default: 'APP_ID'
     secrets:
       APP_ID:
-        required: false
-      MY_APP_ID:
         required: true
+      MY_APP_ID:
+        required: false
       BUILD_PROVISION_PROFILE_UUID:
         required: true
       BUILD_PROVISION_PROFILE_NAME:
@@ -230,7 +230,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          path: agora_rtc_engine
+          path: shengwang_rtc_engine
           ref: ${{ inputs.target_branch || github.ref_name }}
           fetch-depth: '1'
           lfs: 'true'
@@ -254,7 +254,7 @@ jobs:
 
       - name: Install compatible Bundler for iOS
         if: ${{ matrix.platform == 'ios' }}
-        working-directory: agora_rtc_engine/example/ios
+        working-directory: shengwang_rtc_engine/example/ios
         run: |
           # Install Bundler 2.7.x which is compatible with fastlane
           gem install bundler:2.7.2
@@ -267,7 +267,7 @@ jobs:
 
       - name: Setup signing key for iOS
         if: ${{ matrix.platform == 'ios' }}
-        working-directory: agora_rtc_engine/example/ios
+        working-directory: shengwang_rtc_engine/example/ios
         env:
           DEFAULT_BUILD_PROVISION_PROFILE_NAME: ${{ secrets.BUILD_PROVISION_PROFILE_NAME }}
           DEFAULT_BUILD_PROVISION_PROFILE_TEAMID: ${{ secrets.BUILD_PROVISION_PROFILE_TEAMID }}
@@ -300,10 +300,10 @@ jobs:
           cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
 
           # update project settings for Runner target
-          bundle _2.7.2_ exec fastlane run update_code_signing_settings use_automatic_signing:false path:Runner.xcodeproj bundle_identifier:io.agora.agoraRtcEngineExample team_id:$DEFAULT_BUILD_PROVISION_PROFILE_TEAMID profile_name:$DEFAULT_BUILD_PROVISION_PROFILE_NAME code_sign_identity:$DEFAULT_BUILD_PROVISION_PROFILE_IDENTITY targets:Runner
+          bundle _2.7.2_ exec fastlane run update_code_signing_settings use_automatic_signing:false path:Runner.xcodeproj bundle_identifier:io.agora.shengwangRtcEngineExample team_id:$DEFAULT_BUILD_PROVISION_PROFILE_TEAMID profile_name:$DEFAULT_BUILD_PROVISION_PROFILE_NAME code_sign_identity:$DEFAULT_BUILD_PROVISION_PROFILE_IDENTITY targets:Runner
 
           # update project settings for ScreenSharing target
-          bundle _2.7.2_ exec fastlane run update_code_signing_settings use_automatic_signing:false path:Runner.xcodeproj bundle_identifier:io.agora.agoraRtcEngineExample.ScreenSharing team_id:$DEFAULT_BUILD_PROVISION_PROFILE_TEAMID profile_name:$DEFAULT_BUILD_PROVISION_PROFILE_NAME code_sign_identity:$DEFAULT_BUILD_PROVISION_PROFILE_IDENTITY targets:ScreenSharing
+          bundle _2.7.2_ exec fastlane run update_code_signing_settings use_automatic_signing:false path:Runner.xcodeproj bundle_identifier:io.agora.shengwangRtcEngineExample.ScreenSharing team_id:$DEFAULT_BUILD_PROVISION_PROFILE_TEAMID profile_name:$DEFAULT_BUILD_PROVISION_PROFILE_NAME code_sign_identity:$DEFAULT_BUILD_PROVISION_PROFILE_IDENTITY targets:ScreenSharing
 
           # replace all DEFAULT_BUILD_PROVISION_PROFILE_NAME in export.plist with $DEFAULT_BUILD_PROVISION_PROFILE_NAME
           sed -i '' "s/DEFAULT_BUILD_PROVISION_PROFILE_NAME/$DEFAULT_BUILD_PROVISION_PROFILE_NAME/g" export.plist
@@ -328,7 +328,7 @@ jobs:
           BUILD_APP_ID: ${{ secrets.APP_ID }}
           BUILD_MY_APP_ID: ${{ secrets.MY_APP_ID }}
         shell: bash
-        working-directory: agora_rtc_engine/example
+        working-directory: shengwang_rtc_engine/example
         run: |
           set -euo pipefail
 
@@ -507,15 +507,15 @@ jobs:
               cp -r build/app/outputs/native-debug-symbols ../output
             fi
           elif [ "$platform" == "ios" ]; then
-            # copy build/ios/ipa/agora_rtc_engine_example.ipa to ../output directory
-            cp build/ios/ipa/agora_rtc_engine_example.ipa ../output
+            # copy build/ios/ipa/shengwang_rtc_engine_example.ipa to ../output directory
+            cp build/ios/ipa/shengwang_rtc_engine_example.ipa ../output
 
             if [ -d "build/ios/archive/Runner.xcarchive/dSYMs" ]; then
               cp -RP build/ios/archive/Runner.xcarchive/dSYMs ../output
             fi
           elif [ "$platform" == "macos" ]; then
-            # cp example/build/macos/Build/Products/*/agora_rtc_engine_example.app to ../output directory
-            cp -RP build/macos/Build/Products/*/agora_rtc_engine_example.app ../output
+            # cp example/build/macos/Build/Products/*/shengwang_rtc_engine_example.app to ../output directory
+            cp -RP build/macos/Build/Products/*/shengwang_rtc_engine_example.app ../output
 
             # mkdir dSYMs directory in ../output directory if it doesn't exist
             if [ ! -d "../output/dSYMs" ]; then
@@ -557,7 +557,7 @@ jobs:
       - name: Generate artifact name
         id: generate_artifact_name
         shell: bash
-        working-directory: agora_rtc_engine
+        working-directory: shengwang_rtc_engine
         run: |
           # get pub_version from pubspec.yaml
           pub_version=$(grep 'version: ' pubspec.yaml | sed -e 's,.*: \(.*\),\1,')
@@ -570,14 +570,14 @@ jobs:
           if [ "$platform_slug" == "ios" ]; then
             platform_slug="ios_swiftpm"
           fi
-          artifact_name="agora_rtc_engine_example_${platform_slug}_flutter${flutter_version_slug}_${{ matrix.app_id_secret }}_${pub_version}_${build_timestamp}_${{ github.run_id }}"
+          artifact_name="shengwang_rtc_engine_example_${platform_slug}_flutter${flutter_version_slug}_${{ matrix.app_id_secret }}_${pub_version}_${build_timestamp}_${{ github.run_id }}"
           echo "artifact_name=$artifact_name" >> $GITHUB_OUTPUT
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.generate_artifact_name.outputs.artifact_name }}
-          path: agora_rtc_engine/output
+          path: shengwang_rtc_engine/output
           if-no-files-found: error
 
   comment:

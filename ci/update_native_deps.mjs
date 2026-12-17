@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { commitUpdates, computeArtifactChecksum } from './update_spm_deps.mjs';
 
 const platformFiles = {
-  iOS: 'ios/agora_rtc_engine.podspec',
-  macOS: 'macos/agora_rtc_engine.podspec',
+  iOS: 'ios/shengwang_rtc_engine.podspec',
+  macOS: 'macos/shengwang_rtc_engine.podspec',
   Android: 'android/build.gradle',
   Windows: 'windows/cmake/DownloadSDK.cmake',
 };

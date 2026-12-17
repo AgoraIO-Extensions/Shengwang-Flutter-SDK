@@ -65,12 +65,12 @@ jobs:
           # Generate DartDoc
           dart doc
           # Create a zip file of the DartDoc output
-          zip -r agora_rtc_engine_docs.zip doc
+          zip -r shengwang_rtc_engine_docs.zip doc
       - name: Upload DartDoc Artifact ⬆️
         uses: actions/upload-artifact@v4
         with:
-          name: agora_rtc_engine_docs.zip
-          path: agora_rtc_engine_docs.zip
+          name: shengwang_rtc_engine_docs.zip
+          path: shengwang_rtc_engine_docs.zip
   pub_publish_check:
     name: pub publish check
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip') }}
@@ -283,16 +283,16 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 120
     steps:
-      - name: Checkout as agora_rtc_engine
+      - name: Checkout as shengwang_rtc_engine
         uses: actions/checkout@v4
         with:
-          path: agora_rtc_engine
+          path: shengwang_rtc_engine
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
       - name: Run flutter integration test swiftpm for ${{ matrix.os }}
-        working-directory: agora_rtc_engine/test_shard/integration_test_swiftpm
+        working-directory: shengwang_rtc_engine/test_shard/integration_test_swiftpm
         run: |
           flutter config --enable-swift-package-manager
           flutter pub get
